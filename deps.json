@@ -37,7 +37,7 @@
       "deps": []
     },
     "rabbitmq-c": {
-      "version": "0.17.0",
+      "version": "0.18.1",
       "source": "https://github.com/alanxz/rabbitmq-c/archive/refs/tags/v{version}.tar.gz",
       "deps": ["openssl"]
     },

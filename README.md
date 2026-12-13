@@ -38,7 +38,7 @@ docker/Dockerfile               one Windows-container toolchain image for all de
     "signalwire-client-c": { "version": "2.0.7", "source": "https://github.com/signalwire/signalwire-c/archive/refs/tags/v{version}.tar.gz", "deps": ["libks", "openssl"] },
     "curl":    { "version": "8.23.0", "source": "https://github.com/curl/curl/releases/download/curl-{version_}/curl-{version}.tar.gz",       "deps": ["zlib", "openssl"] },
     "libpcap": { "version": "1.10.7", "source": "https://github.com/the-tcpdump-group/libpcap/archive/refs/tags/libpcap-{version}.tar.gz",  "deps": [] },
-    "rabbitmq-c": { "version": "0.17.0", "source": "https://github.com/alanxz/rabbitmq-c/archive/refs/tags/v{version}.tar.gz",             "deps": ["openssl"] },
+    "rabbitmq-c": { "version": "0.18.1", "source": "https://github.com/alanxz/rabbitmq-c/archive/refs/tags/v{version}.tar.gz",             "deps": ["openssl"] },
     "libpq":   { "version": "17.11",  "source": "https://ftp.postgresql.org/pub/source/v{version}/postgresql-{version}.tar.gz",     "deps": ["openssl"] },
     "mariadb-connector-c": { "version": "3.4.9", "source": "https://github.com/mariadb-corporation/mariadb-connector-c/archive/refs/tags/v{version}.tar.gz", "deps": [] },
     "g722_1":  { "version": "0.2.0",  "source": "https://github.com/freeswitch/libg7221/archive/refs/tags/v{version}.tar.gz",        "deps": [] },
@@ -322,9 +322,9 @@ Notes carried over from the individual builders:
   `AMQP_STATIC` (without it the API is declared `dllimport` and linking the
   static library only works with LNK4217 warnings, which is how the old
   packages were consumed) and imports `openssl.props`, since the static library
-  references OpenSSL. 0.17.0 was chosen over FreeSWITCH's current 0.15.0 because
-  0.16.0 and 0.17.0 are security releases; every `amqp_*` function `mod_amqp`
-  calls is still present.
+  references OpenSSL. The version is 0.18.1, the latest release: 0.16.0 through
+  0.18.1 are security releases, and every `amqp_*` function `mod_amqp` calls is
+  still present.
 - **libpq is built with Meson**: PostgreSQL 17 removed `src\tools\msvc`, the
   MSBuild generator the old `libpq-packaging` drove, so the node configures the
   tree with Meson and builds the single shared `libpq` target — the server, psql
